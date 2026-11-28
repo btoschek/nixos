@@ -127,7 +127,7 @@
         wally-cli
 
         (discord.override {
-          withOpenASAR = true;
+          # withOpenASAR = true;
           withVencord = true;
         })
         bottom

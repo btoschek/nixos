@@ -49,7 +49,7 @@
         gamescope
         prismlauncher
         heroic
-        protonup-rs
+        # protonup-rs
       ];
 
       programs.mangohud = {
