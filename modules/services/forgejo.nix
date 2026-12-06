@@ -23,7 +23,7 @@
 
           DEFAULT = {
             APP_NAME = "Homelab git";
-            APP_SLOGAN = "Don't fuel Microsoft's delusion";
+            APP_SLOGAN = "My stuff, not AI's";
           };
 
           repository = {
