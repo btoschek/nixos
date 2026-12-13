@@ -9,7 +9,7 @@
 
   lsp.servers.rust_analyzer = {
     enable = true;
-    settings = {
+    config = {
       # Run against all targets ("ssr" & "hydrate") for leptos projects
       cargo.features = "all";
 

@@ -8,10 +8,6 @@
       inputs.nixvim.homeModules.nixvim
     ];
 
-    home.packages = with pkgs; [
-      alejandra
-    ];
-
     home.sessionVariables = {
       EDITOR = "nvim";
     };
