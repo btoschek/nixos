@@ -3,9 +3,6 @@
 
   lsp = {
     servers = {
-      # Rust
-      rust_analyzer.enable = true;
-
       # Python
       ruff.enable = true;
 

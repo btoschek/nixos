@@ -23,6 +23,9 @@
         ./_keymaps.nix
         ./_options.nix
         ./_plugins
+
+        ./_languages/nix.nix
+        ./_languages/rust.nix
       ];
 
       colorschemes.tokyonight = {
