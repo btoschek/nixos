@@ -34,6 +34,9 @@
     programs.lazygit = {
       enable = true;
       settings = {
+        git.diffRenderers = [
+          {command = "delta --{{colorScheme}} --paging=never";}
+        ];
         customCommands = [
           {
             key = "<c-v>";
