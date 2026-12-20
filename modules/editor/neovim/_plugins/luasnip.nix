@@ -1,6 +1,11 @@
 {
   plugins.luasnip = {
     enable = true;
+    autoLoad = true;
+
+    fromLua = [
+      {paths = ../_snippets;}
+    ];
 
     settings = {
       enable_autosnippets = true;

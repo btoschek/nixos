@@ -7,6 +7,7 @@
     ./conform.nix
     ./snacks.nix
     ./folding.nix
+    ./luasnip.nix
   ];
 
   # Bufferline

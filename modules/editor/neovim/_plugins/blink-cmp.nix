@@ -34,6 +34,9 @@
           "fallback"
         ];
       };
+
+      snippets.preset = "luasnip";
+
       sources = {
         default = [
           "buffer"
