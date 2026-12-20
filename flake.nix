@@ -14,6 +14,7 @@
     };
 
     nixvim.url = "github:nix-community/nixvim";
+    floorp.url = "github:Floorp-Projects/Floorp-Nix";
 
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";

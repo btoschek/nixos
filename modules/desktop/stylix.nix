@@ -35,10 +35,12 @@
         size = 24;
       };
 
-      # TODO: Only set when nixvim enabled
       targets = {
         # Don't style nixvim as it already includes colorscheme
         nixvim.enable = false;
+        floorp.profileNames = [
+          "custom"
+        ];
       };
     };
   };

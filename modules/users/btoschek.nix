@@ -13,6 +13,8 @@
       den.aspects.gaming
       den.aspects.development
       den.aspects.music
+
+      den.aspects.desktop-todo
     ];
 
     user = {...}: {
@@ -46,8 +48,6 @@
       programs.eww.enable = true;
 
       programs.yt-dlp.enable = true;
-
-      programs.floorp.enable = true;
 
       programs.ssh = {
         enable = true;
