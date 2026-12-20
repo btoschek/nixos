@@ -7,19 +7,11 @@
 
   plugins.blink-cmp = {
     enable = true;
+
     setupLspCapabilities = true;
+    autoLoad = true;
+
     settings = {
-      completion = {
-        documentation = {
-          auto_show = true;
-        };
-
-        menu = {
-          border = "rounded";
-        };
-
-        ghost_text.enabled = true;
-      };
       keymap = {
         "<C-k>" = [
           "select_prev"
@@ -43,33 +35,106 @@
         ];
       };
       sources = {
-        default =
-          [
-            "lsp"
-            "path"
-            "buffer"
-          ]
-          ++ (
-            lib.optionals
-            config.plugins.blink-cmp-git.enable
-            ["git"]
-          );
+        default = [
+          "buffer"
+          "snippets"
+          "lsp"
+          "path"
+          "git"
+        ];
 
-        providers =
-          {}
-          // (
-            lib.optionalAttrs config.plugins.blink-cmp-git.enable
-            {
-              git = {
-                module = "blink-cmp-git";
-                name = "git";
-                opts = {
-                  commit = {};
-                  git_centers = {github = {};};
-                };
-              };
-            }
-          );
+        providers = {
+          git = {
+            name = "Git";
+            module = "blink-cmp-git";
+            enabled = config.plugins.blink-cmp-git.enable;
+            score_offset = 100;
+            should_show_items.__raw = ''
+              function()
+                return vim.o.filetype == 'gitcommit' or vim.o.filetype == 'markdown'
+              end
+            '';
+            opts = {
+              commit = {};
+              git_centers = {github = {};};
+            };
+          };
+        };
+      };
+
+      completion = {
+        documentation = {
+          auto_show = true;
+          treesitter_highlighting = true;
+          window = {
+            winhighlight = "Normal:BlinkCmpDoc,FloatBorder:BlinkCmpDocBorder,EndOfBuffer:BlinkCmpDoc";
+            # direction_priority.menu   # TODO: Check
+          };
+        };
+
+        menu = {
+          enabled = true;
+          auto_show = true;
+          border = "none";
+          draw = {
+            columns = [
+              {
+                __unkeyed-1 = "kind_icon";
+              }
+              {
+                __unkeyed-1 = "label";
+                #gap = 1;
+              }
+              {
+                __unkeyed-1 = "kind";
+              }
+            ];
+          };
+        };
+
+        ghost_text.enabled = true;
+      };
+
+      signature.enabled = true;
+
+      appearance = {
+        nerd_font_variant = "mono";
+        kind_icons = {
+          Text = "󰉿";
+          Method = "";
+          Function = "󰊕";
+          Constructor = "󰒓";
+
+          Field = "󰜢";
+          Variable = "󰆦";
+          Property = "󰖷";
+
+          Class = "󱡠";
+          Interface = "󱡠";
+          Struct = "󱡠";
+          Module = "󰅩";
+
+          Unit = "󰪚";
+          Value = "󰦨";
+          Enum = "󰦨";
+          EnumMember = "󰦨";
+
+          Keyword = "󰻾";
+          Constant = "󰏿";
+
+          Snippet = "󱄽";
+          Color = "󰏘";
+          File = "󰈔";
+          Reference = "󰬲";
+          Folder = "󰉋";
+          Event = "󱐋";
+          Operator = "󰪚";
+          TypeParameter = "󰬛";
+          Error = "󰏭";
+          Warning = "󰏯";
+          Information = "󰏮";
+          Hint = "󰏭";
+        };
       };
     };
   };
