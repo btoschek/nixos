@@ -2,7 +2,8 @@
   description = "btoschek NixOS config flake";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    # Upstream nixpkgs delayed by 7 days to mitigate supply chain attacks as much as possible
+    nixpkgs.url = "https://flakehub.com/f/DeterminateSystems/nixpkgs-weekly/0.1";
 
     # Dendritic config framework inputs
     den.url = "github:denful/den"; # TODO: Add /latest here

@@ -138,7 +138,7 @@
         rofi
 
         thunderbird
-        makemkv
+        #makemkv
         handbrake
 
         simple-scan
