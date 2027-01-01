@@ -24,8 +24,10 @@
         ./_languages/rust.nix
       ];
 
+      colorschemes.everforest.enable = true;
+
       colorschemes.tokyonight = {
-        enable = true;
+        #enable = true;
         settings = {
           style = "night";
         };
